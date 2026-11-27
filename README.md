@@ -2,6 +2,22 @@
 
 A skill for coding agents. It teaches the agent to design a task from work that already exists, and to show that design as diagrams.
 
+## Install
+
+From a terminal:
+
+```bash
+npx skills add ChampPhil/build-from-existing
+```
+
+That copies the skill onto the machine and links it into the agents already installed there, including Cursor, Claude Code, and Codex. The source repo is [ChampPhil/build-from-existing](https://github.com/ChampPhil/build-from-existing).
+
+To see the skill without installing it:
+
+```bash
+npx skills add ChampPhil/build-from-existing --list
+```
+
 ## The problems this aims to solve
 
 Ask a coding agent how to build something and it does one of two things. Both spend the run on a design that was never checked against the world.
