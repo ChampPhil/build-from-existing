@@ -1,8 +1,6 @@
 # Build from existing
 
-A skill for coding agents. It designs a task from work that already exists, and shows that design as diagrams.
-
-The agent looks in three places: implementations other people have shipped, the parts of this codebase that already do the job, and open-source skills downloaded from GitHub for this run. The answer cites the page, the path, or the skill each piece came from.
+A skill for coding agents. When you ask how to build something, the agent designs it from work that already exists, and shows that design as diagrams.
 
 ## Install
 
@@ -12,17 +10,24 @@ npx skills add ChampPhil/build-from-existing
 
 That installs the skill for the agents already on the machine, including Cursor, Claude Code, and Codex. Source: [ChampPhil/build-from-existing](https://github.com/ChampPhil/build-from-existing).
 
-To list the skills without installing them:
+## The problem
 
-```bash
-npx skills add ChampPhil/build-from-existing --list
-```
+Ask a coding agent how to build something and it usually does one of two things.
 
-## Files
+It answers from memory. The diagram names libraries, files, and "how Stripe does it" that nobody opened. The boxes look specific. They were guessed.
 
-- `SKILL.md` is the procedure the agent loads.
-- `references/survey.md` is the outside map and the inside map.
-- `references/skills.md` is how a skill is found and downloaded.
-- `references/diagrams.md` is what each picture shows.
-- `references/new-box.md` is when a new piece is allowed.
-- `examples/pass.md` is one finished answer. `examples/fail.md` is the answers that are rejected.
+Or it does open real work, agrees to reuse it, and then designs a second system beside it. A new service, a new queue, a new module. The survey sits in the answer as decoration.
+
+It also writes the procedure itself when a public skill already says how to do the job.
+
+## What the agent does
+
+The skill makes the agent do three things before it draws the approach.
+
+**Look at how other people already solved each part.** It opens real pages, repositories, and papers. For each part of the task it records the mechanism and what to borrow. A name it remembers does not count.
+
+**Look at this codebase.** It finds the files that already do those jobs and says how to call or extend them. A path it did not open does not count.
+
+**Download open-source skills from GitHub.** It searches for skills that already specify the work, downloads them into a temporary folder, and reads them. A skill it did not download does not count. When it builds the thing, it follows those skills.
+
+The answer is a diagram of the approach built from those three. Each piece cites the page, the path, or the skill it came from. A new piece has to name the existing piece that was checked, the one job that piece cannot do, and where that limit was read. The agent stops at the diagram unless you asked it to build.
