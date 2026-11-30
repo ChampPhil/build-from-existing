@@ -20,9 +20,30 @@ Or it does open real work, agrees to reuse it, and then designs a second system 
 
 It also writes the procedure itself when a public skill already says how to do the job.
 
+```mermaid
+flowchart TD
+  ask["How should we build this"]
+  ask --> memory["Answer from memory"]
+  ask --> beside["Design a new system beside one that exists"]
+  ask --> rewrite["Write a procedure a skill already contains"]
+  memory --> guess["The design was never checked"]
+  beside --> guess
+  rewrite --> guess
+```
+
 ## What the agent does
 
 The skill makes the agent do three things before it draws the approach.
+
+```mermaid
+flowchart LR
+  others["How other people solved it"]
+  code["What this codebase already does"]
+  skills["Skills downloaded from GitHub"]
+  others --> approach["One diagram of the approach"]
+  code --> approach
+  skills --> approach
+```
 
 **Look at how other people already solved each part.** It opens real pages, repositories, and papers. For each part of the task it records the mechanism and what to borrow. A name it remembers does not count.
 
