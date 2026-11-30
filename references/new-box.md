@@ -2,7 +2,7 @@
 
 A new box is a module, service, schema, queue, abstraction, or step in the composed diagram that is not on the outside map, not on the inside map, and not on the skill map.
 
-Most tasks do not need one. Extending a file you opened is reuse. Calling a function you opened is reuse. Borrowing a mechanism from a page you opened, and implementing that mechanism inside a file you opened, is reuse. Following a downloaded skill, including following it inside a file you opened, is reuse. Those stay on the borrowed node. A skill is an existing piece of the same kind as a page or a path.
+Most tasks do not need one. Extending a file you opened is reuse. Calling a function you opened is reuse. Borrowing a mechanism from a page you opened, and implementing that mechanism inside a file you opened, is reuse. Following a downloaded skill, including following it inside a file you opened, is reuse. Those stay on the borrowed node.
 
 ## The three lines
 

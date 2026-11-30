@@ -42,7 +42,7 @@ The passing shape extends `orders/deliver.py` and calls `jobs/queue.py`. The sch
 
 Outside map and inside map, filled in as in [pass.md](pass.md). No skill search. The composed diagram caps retries at 8 because that number sounds familiar.
 
-Rejected. The skill map is a third map, equal to the other two. A finished outside map does not fill it. A number from memory is not a downloaded skill. The passing stop cites `skills/webhook-platform-design/SKILL.md` at commit `c042e5dc688e541c5078206dba695157d63961fa`.
+Rejected. The skill map is missing. A number from memory is not a downloaded skill. The passing stop cites `skills/webhook-platform-design/SKILL.md` at commit `c042e5dc688e541c5078206dba695157d63961fa`.
 
 ## A skill named and not downloaded
 
@@ -52,10 +52,10 @@ Skill map:
 | --- | --- | --- | --- | --- |
 | Try again | webhook-platform-design |  | Use its retry policy | Follow |
 
-Rejected. The skills.sh row was not downloaded, and no file was read. That is the same failure as a page that was not opened. The passing row has the repository, the path, the commit, and a mechanism taken from the file.
+Rejected. The skills.sh row was not downloaded, and no file was read. The passing row has the repository, the path, the commit, and a mechanism taken from the file.
 
 ## A procedure written beside a skill that already has one
 
 The skill map matches [pass.md](pass.md). The composed diagram then retries three times, immediately, in a new loop, and drops the event.
 
-Rejected. The downloaded skill already specifies exponential backoff and a dead-letter when the budget is exhausted. The new loop repeats that job. It is a parallel system, the same failure as a second queue beside `orders/deliver.py`.
+Rejected. The downloaded skill already specifies exponential backoff and a dead-letter when the budget is exhausted. The new loop repeats that job. It is a parallel system.

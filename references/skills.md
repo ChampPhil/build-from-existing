@@ -1,8 +1,6 @@
 # Skill map
 
-This file is how the skill map gets built. The outside map is built by opening pages. The inside map is built by opening this repository. The skill map is built by searching GitHub and downloading open-source skills into a temporary folder. The three maps are specified together in [survey.md](survey.md). Build this one in the same pass as the other two.
-
-A downloaded skill is cited and reused the same way an opened page or an opened file is cited and reused.
+This file is how the skill map gets built. The outside map is built by opening pages. The inside map is built by opening this repository. The skill map is built by searching GitHub and downloading open-source skills into a temporary folder. The three maps are specified together in [survey.md](survey.md). Build this one in the same pass as the other two. A downloaded skill is cited and reused.
 
 ## Search greedily
 
@@ -39,7 +37,7 @@ Download the skill folder directly from GitHub:
 
 `git clone --depth 1` of the repository into that same temp directory is the other way. Read the skill at its path in the clone, and record `git rev-parse HEAD`.
 
-Do not run `npx skills add`. That installs the skill into the project or the user account. This map uses a temporary copy, the same way the outside map uses a page you opened and did not copy into the repository.
+Do not run `npx skills add`. That installs the skill into the project or the user account. This map uses a temporary copy. Do not copy it into the repository.
 
 `npx skills use <owner>/<repo> --skill <name>` also writes a temp copy, then prints a prompt meant for a different process. Prefer the direct download so you can read the files yourself. If you do run it, read the files in the temp directory it names.
 
@@ -53,11 +51,11 @@ Write the skill-map row specified in [survey.md](survey.md): the part, the skill
 
 ## Reuse the skill
 
-A skill on the skill map is borrowed or left, the same way an outside implementation is borrowed or left. When you borrow it, follow the order, the reference files, and the limits written in it.
+A skill on the skill map is borrowed or left. When you borrow it, follow the order, the reference files, and the limits written in it.
 
 Where a skill and an inside path meet, cite both. The path is the place in this repository. The skill is the procedure. Citing both is reuse of two sources.
 
-Where a skill and an outside source disagree, the composed diagram says where they diverge and which mechanism it follows. One map does not outrank another.
+Where a skill and an outside source disagree, the composed diagram says where they diverge and which mechanism it follows.
 
 When the user asked to implement, do the work the composed diagram cites. Following the skill is that work, the same as extending a file or borrowing a mechanism from a page. A procedure you write beside a skill that already specifies the steps is a parallel system.
 

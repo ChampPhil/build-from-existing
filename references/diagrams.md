@@ -1,6 +1,6 @@
 # Diagrams
 
-The answer is the diagrams. Prose is a label, a citation, or a one-line finding such as "thin search" or "no inside match." Draw these four, in this order, after the outside map, the inside map, and the skill map exist. That order is a reading order, not a rank.
+The answer is the diagrams. Prose is a label, a citation, or a one-line finding such as "thin search" or "no inside match." Draw these four, in this order, after the outside map, the inside map, and the skill map exist.
 
 Use Mermaid flowcharts and tables. They travel in chat, in markdown, and in a pull request. When the environment has a richer diagram surface, use it for the same four pictures and the same labels.
 
@@ -40,8 +40,6 @@ Then one comparison, part by part:
 - Follow or leave, and the procedure you are following
 
 A skill with no repository, path, and commit does not appear. A part with a thin search appears as a row that says the search was thin.
-
-The table matches the outside comparison in weight:
 
 | Part | Skill | Repo, path, commit | What it says to do | Follow or leave |
 | --- | --- | --- | --- | --- |

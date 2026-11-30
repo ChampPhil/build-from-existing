@@ -1,6 +1,6 @@
 # Survey
 
-Build three maps before any design. The outside map is other people's implementations. The inside map is this codebase. The skill map is open-source skills downloaded from GitHub. The three maps are equal sources. A claim in any map comes from something opened or downloaded during this run. Coverage on one map does not fill another.
+Build three maps before any design. The outside map is other people's implementations. The inside map is this codebase. The skill map is open-source skills downloaded from GitHub. A claim in any map comes from something opened or downloaded during this run. Survey every part on each map.
 
 ## Split the task first
 
@@ -43,7 +43,7 @@ When no repository is open, the inside map is one line: no codebase is open. The
 
 ## Skill map
 
-The skill map is open-source skills. A skill is a `SKILL.md` plus the files it tells you to read, taken from a public GitHub repository. It is a source of the same kind as a page you opened or a file in this repository. You read it, you take the mechanism from that text, and you reuse it.
+The skill map is open-source skills. A skill is a `SKILL.md` plus the files it tells you to read, taken from a public GitHub repository. You read it, you take the mechanism from that text, and you reuse it.
 
 Build this map for every part, including a part the outside map or the inside map already covers.
 
