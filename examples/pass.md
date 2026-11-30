@@ -1,6 +1,6 @@
 # Passing answer
 
-This is the shape of a finished answer. The repository is fictional. The two external pages are real, and the mechanisms below are taken from them. Copy the shape. Do not copy this task into an unrelated problem.
+This is the shape of a finished answer. The repository is fictional. The two external pages are real, and the skill was read from GitHub. The mechanisms below are taken from those sources. Copy the shape. Do not copy this task into an unrelated problem.
 
 **Task.** When an order webhook fails, send it again, and stop after repeated failure.
 
@@ -45,17 +45,45 @@ flowchart LR
 | Run later | jobs/queue.py | Runs a function after a delay | Call it with the next attempt time. It has no stop condition. |
 | Stop after repeated failure |  | No inside match. Searched `retry`, `dead letter`, `attempt`. |  |
 
+## Skill map
+
+`npx skills find webhook`, plus queries for retrying a failed delivery and for dead-lettering one. Several leads came back, including Clerk, Zoom, and Paddle skills. Those are a vendor's own console, a different job, so they were not downloaded. One skill covers this task. It was downloaded to a temp folder and read.
+
+`webhook-platform-design`, repository `samber/developer-platform-skills`, path `skills/webhook-platform-design/SKILL.md`, commit `c042e5dc688e541c5078206dba695157d63961fa`.
+
+Section 4 of that file says: promise at-least-once delivery, use exponential backoff spanning roughly a day, treat `2xx` as the ack that stops retries, expect that ack within about 10 seconds, and dead-letter the event when the retry budget is exhausted. The file names the Svix shape as 8 attempts over about 27.5 hours. The same file says it is for the provider side. This product is the sender, so the skill covers the task.
+
+```mermaid
+flowchart LR
+  subgraph skill [webhook-platform-design]
+    ack[2xx within about 10 seconds stops retries]
+    backoff[Exponential backoff across about a day]
+    dead[Dead-letter when the budget is exhausted]
+    ack --> backoff --> dead
+  end
+```
+
+| Part | Skill | Repo, path, commit | What it says to do | Follow or leave |
+| --- | --- | --- | --- | --- |
+| Deliver | webhook-platform-design | samber/developer-platform-skills, skills/webhook-platform-design/SKILL.md, c042e5dc688e541c5078206dba695157d63961fa | 2xx within about 10 seconds stops retries | Follow, in orders/deliver.py. Stripe's page describes the same ack. |
+| Try again | webhook-platform-design | samber/developer-platform-skills, skills/webhook-platform-design/SKILL.md, c042e5dc688e541c5078206dba695157d63961fa | Exponential backoff across about a day. The file names 8 attempts over about 27.5 hours. | Follow, by calling jobs/queue.py. GitHub's page says the sender owns the redelivery. |
+| Stop | webhook-platform-design | samber/developer-platform-skills, skills/webhook-platform-design/SKILL.md, c042e5dc688e541c5078206dba695157d63961fa | Dead-letter when the retry budget is exhausted | Follow, by extending jobs/queue.py. The inside map has no stop. |
+
 ## Composed approach
+
+No new box. The stop is on the skill map, and the place to store it is on the inside map.
 
 ```mermaid
 flowchart TD
-  post["orders/deliver.py posts and writes the attempt"]
-  later["jobs/queue.py runs the next attempt after a delay"]
-  stop["NEW stop after 8 attempts"]
+  post["orders/deliver.py writes the attempt, then returns success"]
+  later["jobs/queue.py runs the next attempt on the skill's backoff"]
+  stop["Dead-letter when the skill's retry budget is exhausted"]
   post --> later --> stop
   stop --> post
 ```
 
-`orders/deliver.py` gains an early return of success to the caller once the attempt row is written, borrowed from Stripe, https://docs.stripe.com/webhooks. The next try is `jobs/queue.py` with a growing delay, borrowed from the scheduled redelivery in GitHub's docs, https://docs.github.com/en/webhooks/using-webhooks/handling-failed-webhook-deliveries, and from Stripe's backoff.
+`orders/deliver.py` keeps the post and the attempt row, and returns success once that row is written. The early return is Stripe, https://docs.stripe.com/webhooks. The ack window is the skill's "within about 10 seconds," `skills/webhook-platform-design/SKILL.md` at commit `c042e5dc688e541c5078206dba695157d63961fa`.
 
-`NEW` stop after 8 attempts. Existing piece: `jobs/queue.py`, which runs a delayed function and has no max-attempt field. The job it cannot do: refuse another run of the same delivery. Limit read in `jobs/queue.py`, in the enqueue function, which stores a run time and a callable.
+The next try is `jobs/queue.py`. GitHub's docs say the sender owns redelivery, https://docs.github.com/en/webhooks/using-webhooks/handling-failed-webhook-deliveries. The delay is the skill's exponential schedule from that same file: about a day, the shape it names as 8 attempts over about 27.5 hours.
+
+The stop is that file's dead-letter when the retry budget is exhausted, stored by extending `jobs/queue.py`. The enqueue function stores a run time and a callable and has no max-attempt field. The rule comes from the skill. The file is where it is written.

@@ -1,6 +1,6 @@
 # Build from existing
 
-A skill for coding agents. It teaches the agent to design a task from work that already exists, and to show that design as diagrams.
+A skill for coding agents. It teaches the agent to design a task from three equal sources of work that already exists, and to show that design as diagrams. The sources are other people's implementations, this codebase, and open-source skills downloaded from GitHub.
 
 ## Install
 
@@ -20,7 +20,7 @@ npx skills add ChampPhil/build-from-existing --list
 
 ## The problems this aims to solve
 
-Ask a coding agent how to build something and it does one of two things. Both spend the run on a design that was never checked against the world.
+Ask a coding agent how to build something and it does one of three things. Each spends the run on a design that was never checked against work that already exists.
 
 It answers from memory. The diagram names libraries, files, and "how Stripe does it" that nobody opened. The boxes look specific. They were guessed.
 
@@ -45,7 +45,18 @@ flowchart TD
   decor --> wasted["The run is spent on a system the task already had"]
 ```
 
-People describe the second one constantly. The agent is told to reuse the pieces that already exist. It says okay. Then it invents new infrastructure. A vague line that says "do not overengineer" does not catch this. The agent has to show the existing piece before it is allowed to add a new one.
+Or it fills the outside map and the inside map, then writes the procedure itself. A public skill that already contains those steps was never downloaded. The two maps look complete. The third source was skipped, so the procedure is still a guess.
+
+```mermaid
+flowchart TD
+  ask["Task: how should we build this"]
+  ask --> two["Opens pages and reads the repo"]
+  two --> skips["Does not download a skill"]
+  skips --> writes["Writes the procedure from scratch"]
+  writes --> guess["The third source was skipped"]
+```
+
+People describe the second one constantly. The agent is told to reuse the pieces that already exist. It says okay. Then it invents new infrastructure. A vague line that says "do not overengineer" does not catch this. The agent has to show the existing piece, from any of the three sources, before it is allowed to add a new one.
 
 ```mermaid
 flowchart LR
@@ -57,14 +68,16 @@ flowchart LR
 
 ## What the skill does
 
-In simple terms, this skill teaches coding agents to build from existing. Existing means two things: borrow from implementations that other people have done for similar problems, and reuse existing patterns in the codebase, expanding those systems.
+In simple terms, this skill teaches coding agents to build from existing. Existing means three equal sources: implementations other people have shipped, the patterns already in this codebase, and open-source skills downloaded from GitHub for this run. None of the three is a supplement. A part covered by one source is still surveyed on the other two.
 
 ```mermaid
 flowchart LR
   people["Other people's implementations"]
   code["This codebase"]
+  skills["Open-source skills"]
   people --> approach["One approach for this task"]
   code --> approach
+  skills --> approach
 ```
 
 The skill drills this pattern in.
@@ -115,26 +128,46 @@ flowchart LR
 | --- | --- | --- |
 | The file or system that already touches this job | What the opened code actually does | Call it, or extend it |
 
-**5. The agent composes the external-world research with the internal research into a diagram-heavy task approach.**
+**5. The agent downloads open-source skills from GitHub.**
 
-The last picture is one flow. A box in it comes from the outside map, with the page it came from, or from the inside list, with the path it came from.
+This map is equal to the other two. The agent searches for every part, downloads each skill it will use into a temporary folder, and reads `SKILL.md`. A search hit counts when the files are in that folder.
+
+```mermaid
+flowchart LR
+  task["The task"] --> find["Search public skills"]
+  find --> temp["Temp folder outside the repo"]
+  temp --> read["Read SKILL.md and the files it points to"]
+```
+
+For each part, the map says which skill was downloaded, the repository, path, and commit, and the procedure to follow. A thin search is written down the same way a thin outside search is written down.
+
+| Part | Skill | How to reuse it |
+| --- | --- | --- |
+| The job a public skill already specifies | The `SKILL.md` downloaded from GitHub | Follow that file |
+
+**6. The agent composes the three maps into a diagram-heavy task approach.**
+
+The last picture is one flow. A box in it comes from the outside map, with the page it came from, from the inside list, with the path it came from, or from the skill map, with the repository, path, and commit. A box may cite more than one map when more than one map has the piece.
 
 ```mermaid
 flowchart TD
   outside["Outside map: how other people solved X, Y, Z"]
   inside["Inside list: part, what it does, how to reuse it"]
+  skills["Skill map: the procedure in the downloaded skill"]
   outside --> one["One diagram of the approach"]
   inside --> one
-  one --> cited["Each box cites a page or a path"]
+  skills --> one
+  one --> cited["Each box cites a page, a path, or a skill"]
 ```
 
-A box that comes from neither map is marked new. It sits next to the existing piece that was checked, and the label says the one job that piece cannot do. A new module, service, or schema without that mark is not part of the answer.
+A box that comes from none of the three maps is marked new. It sits next to the existing piece that was checked, and the label says the one job that piece cannot do. A new module, service, or schema without that mark is not part of the answer.
 
 ```mermaid
 flowchart TD
   box["A box in the final diagram"]
   box --> fromOutside["Cites a page that was opened"]
   box --> fromInside["Cites a path that was opened"]
+  box --> fromSkill["Cites a skill that was downloaded"]
   box --> marked["Marked new, beside the piece that cannot do the job"]
 ```
 
@@ -148,6 +181,7 @@ build-from-existing/
 ├── README.md
 ├── references/
 │   ├── survey.md
+│   ├── skills.md
 │   ├── diagrams.md
 │   └── new-box.md
 └── examples/
@@ -155,4 +189,4 @@ build-from-existing/
     └── fail.md
 ```
 
-`SKILL.md` is the procedure the agent loads. `references/survey.md` is what counts as having looked. `references/diagrams.md` is what each picture must show. `references/new-box.md` is the test a new box has to pass. `examples/pass.md` is one finished answer. `examples/fail.md` is a diagram from memory, and a second system drawn beside code that already does the job.
+`SKILL.md` is the procedure the agent loads. `references/survey.md` is the three maps and what counts as a source on each. `references/skills.md` is how the skill map is searched and downloaded. `references/diagrams.md` is what each picture must show. `references/new-box.md` is the test a new box has to pass. `examples/pass.md` is one finished answer. `examples/fail.md` is a diagram from memory, a second system beside code that already does the job, and a skill map that was skipped or named without a download.
